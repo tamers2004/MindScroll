@@ -4,6 +4,8 @@ A mobile-first, bilingual (Hebrew / English) learning feed. MindScroll turns a f
 
 Everything runs in the browser: there is **no backend, no account, no analytics and no network calls for content**. Preferences, saved items and progress are stored in `localStorage` on the device.
 
+**Live app:** https://tamers2004.github.io/MindScroll/
+
 ---
 
 ## Features
@@ -68,6 +70,8 @@ A ready workflow lives at `.github/workflows/deploy.yml`:
 1. Push the repository to GitHub.
 2. In the repository settings, open **Pages** and set **Source** to **GitHub Actions**.
 3. Push to `main` or `master` (or run the workflow manually). The workflow installs dependencies with `npm ci`, builds with `npm run build` and deploys `dist/`.
+
+The production site is already deployed at **https://tamers2004.github.io/MindScroll/**. Pushes to `master` redeploy automatically; the `github-pages` environment allows both `main` and `master`.
 
 No repository secrets or environment variables are needed.
 
