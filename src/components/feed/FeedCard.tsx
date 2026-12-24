@@ -5,6 +5,8 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   HelpCircle,
   ThumbsDown,
@@ -96,12 +98,22 @@ function QuizBlock({ card }: QuizBlockProps) {
   );
 }
 
+export interface FeedCardNav {
+  index: number;
+  total: number;
+  hasPrev: boolean;
+  hasNext: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+}
+
 interface FeedCardProps {
   card: ReadingCard;
   onRequestNext: () => void;
+  nav?: FeedCardNav;
 }
 
-export function FeedCard({ card, onRequestNext }: FeedCardProps) {
+export function FeedCard({ card, onRequestNext, nav }: FeedCardProps) {
   const {
     t,
     language,
@@ -228,6 +240,7 @@ export function FeedCard({ card, onRequestNext }: FeedCardProps) {
       {/* Scrollable reading area — padded on the inline-end so the action rail never covers text */}
       <div
         data-feed-scroll
+        style={{ touchAction: 'pan-y pinch-zoom' }}
         className="feed-scroll relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 pe-16 sm:px-8 sm:pe-20 md:px-10 md:pe-24"
       >
         <div className="space-y-3.5 text-[1.02rem] leading-[1.8] text-ink/90 sm:text-[1.1rem] text-pretty">
@@ -375,13 +388,48 @@ export function FeedCard({ card, onRequestNext }: FeedCardProps) {
         className="flex shrink-0 items-center justify-between gap-3 border-t border-line/60 px-5 py-2.5 pe-16 text-[11px] text-muted sm:px-8 sm:pe-20 md:px-10 md:pe-24"
       >
         <span className="inline-flex min-w-0 items-center gap-1.5">
-          <span className="inline-block h-1 w-4 rounded-full bg-accent/50" aria-hidden="true" />
+          <span className="inline-block h-1 w-4 shrink-0 rounded-full bg-accent/50" aria-hidden="true" />
           <span className="truncate">{t('feedHintSwipe')}</span>
-          <span className="hidden sm:inline">· {t('feedHintKeys')}</span>
+          <span className="hidden truncate sm:inline">· {t('feedHintKeys')}</span>
         </span>
-        <span className="hidden shrink-0 font-medium text-muted/80 sm:inline">
-          {t('readingCard')}
-        </span>
+
+        {/* Desktop previous/next controls */}
+        {nav && (
+          <div className="hidden shrink-0 items-center gap-1.5 md:flex" data-no-swipe>
+            <button
+              type="button"
+              onClick={nav.onPrev}
+              disabled={!nav.hasPrev}
+              aria-label={t('prevCard')}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent/50 hover:bg-raised active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              {uiDir === 'rtl' ? (
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <span
+              dir="ltr"
+              className="min-w-[3rem] text-center text-[11px] font-semibold tabular-nums text-muted"
+            >
+              {nav.index + 1} / {nav.total}
+            </span>
+            <button
+              type="button"
+              onClick={nav.onNext}
+              disabled={!nav.hasNext}
+              aria-label={t('nextCard')}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-accent/50 hover:bg-raised active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              {uiDir === 'rtl' ? (
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        )}
       </footer>
     </article>
   );

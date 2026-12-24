@@ -30,13 +30,13 @@ export default {
         '4xl': '2rem',
       },
       keyframes: {
-        'card-in-up': {
-          from: { opacity: '0', transform: 'translateY(24px) scale(0.985)' },
-          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        'card-in-next': {
+          from: { opacity: '0', transform: 'translateX(38px) scale(0.985)' },
+          to: { opacity: '1', transform: 'translateX(0) scale(1)' },
         },
-        'card-in-down': {
-          from: { opacity: '0', transform: 'translateY(-24px) scale(0.985)' },
-          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        'card-in-prev': {
+          from: { opacity: '0', transform: 'translateX(-38px) scale(0.985)' },
+          to: { opacity: '1', transform: 'translateX(0) scale(1)' },
         },
         'fade-in': {
           from: { opacity: '0' },
@@ -53,8 +53,8 @@ export default {
         },
       },
       animation: {
-        'card-in-up': 'card-in-up 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-        'card-in-down': 'card-in-down 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-in-next': 'card-in-next 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-in-prev': 'card-in-prev 300ms cubic-bezier(0.22, 1, 0.36, 1)',
         'fade-in': 'fade-in 180ms ease-out',
         'rise-in': 'rise-in 260ms cubic-bezier(0.22, 1, 0.36, 1)',
         pop: 'pop 280ms ease-out',

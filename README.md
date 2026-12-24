@@ -10,7 +10,7 @@ Everything runs in the browser: there is **no backend, no account, no analytics 
 
 ## Features
 
-- **Vertical reading feed** — one focused idea per card with touch swipe, mouse-wheel, keyboard (`↑` / `↓` / `PageUp` / `PageDown`) and visible previous/next buttons. Each card includes:
+- **Horizontal reading feed** — vertical touch scrolling, mouse wheel and trackpad scrolling stay inside the current card so long cards can be read to the end without the feed jumping. Move between cards with a horizontal swipe (right-to-left = next card, left-to-right = previous card), horizontal arrow keys, or the visible previous/next buttons on desktop. Each card includes:
   - an estimated reading time and difficulty badge;
   - an original explanation, with public-domain passages where relevant;
   - an expandable **Continue reading** deep-dive;
@@ -95,7 +95,7 @@ src/
     books/                 # BookCover (CSS art), BookCard
     cards/                 # CardListItem
     common/                # ConfirmDialog, GenreIcon, ProgressRing
-    feed/                  # FeedStage (gestures/wheel/keys), FeedCard (rail, quiz)
+    feed/                  # FeedStage (horizontal swipe/keys/wheel-scroll), FeedCard (rail, quiz, nav)
     genres/                # GenreTile
     layout/                # AppShell, Sidebar, MobileNav, Logo, ToastViewport
   content/
